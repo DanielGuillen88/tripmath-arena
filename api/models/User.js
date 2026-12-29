@@ -29,7 +29,7 @@ const userSchema = new mongoose.Schema(
             required: [true, ERROR_MESSAGES.AUTH.MISSING_FIELDS],
             unique: true,
             trim: true,
-            set: normalizePhone,
+            set: VALIDATORS.normalizePhone,
             match: [
                 VALIDATORS.PHONE_REGEX,
                 ERROR_MESSAGES.AUTH.INVALID_PHONE
@@ -38,7 +38,7 @@ const userSchema = new mongoose.Schema(
         password: {
             type: String,
             required: [true, ERROR_MESSAGES.AUTH.MISSING_FIELDS],
-            math: [
+            match: [
                 VALIDATORS.PASSWORD_REGEX,
                 ERROR_MESSAGES.AUTH.INVALID_PASSWORD
             ],
@@ -47,6 +47,7 @@ const userSchema = new mongoose.Schema(
         avatar: {
             emoji: {
                 type: String,
+                required: [true, ERROR_MESSAGES.AUTH.MISSING_FIELDS],
                 trim: true,
                 default: CONSTANTS.DEFAULT_AVATAR.emoji,
                 match: [
@@ -56,6 +57,7 @@ const userSchema = new mongoose.Schema(
             },
             backgroundColor: {
                 type: String,
+                required: [true, ERROR_MESSAGES.AUTH.MISSING_FIELDS],
                 trim: true,
                 uppercase: true,
                 default: CONSTANTS.DEFAULT_AVATAR.backgroundColor,
@@ -70,6 +72,24 @@ const userSchema = new mongoose.Schema(
         timestamps:true,
     },
 )
+
+// Personalizamos los datos del usuario devueltos en formato JSON
+userSchema.set('toJSON', {
+    transform: (_, ret) => {
+
+        // Convertimos el identificador de MongoDB en un string
+        ret.id = ret._id.toString()
+
+        // Eliminamos los campos internos de MongoDB y Mongoose
+        delete ret._id
+        delete ret.__v
+
+        // Evitamos exponer el hash de la contraseña
+        delete ret.password
+
+        return ret
+    },
+})
 
 // Hook que se ejecuta antes de guardar el usuario en la base de datos
 // Se encarga de aplicar un hash a la contraseña si es nueva o ha cambiado
