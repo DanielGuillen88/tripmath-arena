@@ -5,4 +5,7 @@ export const CONSTANTS = {
         emoji: '👤',
         backgroundColor: '#FFFFFF',
     },
+
+    TRIP_ROLES: [ 'owner', 'member' ],
+    
 }

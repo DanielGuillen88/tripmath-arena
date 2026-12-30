@@ -90,6 +90,36 @@ const isValidHexColor = (color) => {
     return HEX_COLOR_REGEX.test(color.trim())
 }
 
+// FECHAS
+// Valida que la fecha exista y sea una fecha válida
+const isValidDate = (date) => {
+    if (!date) return false
+
+    if (typeof date !== 'string' && !(date instanceof Date)) return false
+
+    return !Number.isNaN(new Date(date).getTime())
+}
+
+// Valida que ambas fechas sean válidas y que la fecha
+// de finalización no sea anterior a la fecha de inicio
+const isValidDateRange = (startDate, endDate) => {
+    if (!isValidDate(startDate) || !isValidDate(endDate)) return false
+
+    return new Date(endDate) >= new Date(startDate)
+}
+
+// PRESUPUESTO
+// Valida que el presupuesto sea un número entero estricto mayor o igual que 1
+const isValidBudget = (budget) => {
+  if (typeof budget !== 'number' && typeof budget !== 'string') {
+    return false;
+  }
+
+  const numericBudget = Number(budget);
+
+  return Number.isInteger(numericBudget) && numericBudget >= 1;
+};
+
 export const VALIDATORS = {
     isValidString,
 
@@ -111,4 +141,9 @@ export const VALIDATORS = {
 
     HEX_COLOR_REGEX,
     isValidHexColor,
+
+    isValidDate,
+    isValidDateRange,
+
+    isValidBudget,
 }
