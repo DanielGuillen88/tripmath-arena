@@ -15,7 +15,7 @@ const splitSchema = new mongoose.Schema(
         amount: {
             type: Number,
             required: [true, ERROR_MESSAGES.EXPENSE.MISSING_FIELDS],
-            min: [0, ERROR_MESSAGES.EXPENSE.INVALID_AMOUNT],
+            min: [0.01, ERROR_MESSAGES.EXPENSE.INVALID_SPLIT_AMOUNT],
         },
     },
     { _id: false }
@@ -115,21 +115,17 @@ expenseSchema.set('toJSON', {
 export default mongoose.model('Expense', expenseSchema)
 
 // EJEMPLOS DE ESTRUCTURA
-// PERSONAL
+// GASTO PERSONAL
 // {
 //     trip: 'tripId',
-//     title: 'Alojamiento',
-//     amount: 400,
-//     type: 'shared',
-//     category: 'accommodation',
+//     title: 'Compra de recuerdos',
+//     amount: 35,
+//     type: 'personal',
+//     category: 'shopping',
 //     paidBy: 'anaId',
-//     splits: [
-//         { user: 'anaId', amount: 100 },
-//         { user: 'pabloId', amount: 100 },
-//         { user: 'mariaId', amount: 100 },
-//         { user: 'davidId', amount: 100 },
-//     ],
+//     splits: [],
 // }
+
 // COMPARTIDO
 // {
 //     trip: 'tripId',

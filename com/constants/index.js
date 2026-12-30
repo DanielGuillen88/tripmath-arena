@@ -6,8 +6,10 @@ export const CONSTANTS = {
         backgroundColor: '#FFFFFF',
     },
 
+    // Roles de usuario en un viaje
     TRIP_ROLES: [ 'owner', 'member' ],
 
+    // Estado de invitaciones
     INVITATION_STATUSES: ['pending', 'accepted', 'rejected'],
 
     // Tipos de gastos
@@ -26,4 +28,17 @@ export const CONSTANTS = {
         { value: 'other', label: '📦 Otros gastos 💸' },
     ],
     
+    // Métodos de pago para la liquidación de deudas
+    PAYMENT_METHODS: [
+        { value: 'bizum', label: '🤑 Bizum 📲' },
+        { value: 'cash', label: '💵 Efectivo 💰' },
+        { value: 'bank_transfer', label: '💸 Transferencia 🏦' },
+        { value: 'other', label: '📦 Otros métodos 🏴‍☠️' },
+    ],
+
+    // Estados de las liquidaciones de deudas
+    SETTLEMENT_STATUSES: [
+        { value: 'completed', label: '✅ Liquidada' },
+        { value: 'revoked', label: '↩️ Revocada' },
+    ],
 }
