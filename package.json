@@ -1,0 +1,9 @@
+{
+  "name": "tripmath-arena",
+  "private": true,
+  "workspaces": [
+    "api",
+    "app",
+    "com"
+  ]
+}
