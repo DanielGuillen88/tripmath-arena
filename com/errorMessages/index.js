@@ -55,9 +55,9 @@ export const ERROR_MESSAGES = {
     INVITATION: {
         MISSING_FIELDS: '🙏🏻 Por favor, completa todos los campos de la invitación 🫶🏻',
         
-        INVITED_BY_REQUIRED: '⚠️ El usuario remitente es obligatorio ⚠️',
-        INVITED_USER_REQUIRED: '⚠️ El usuario destinatario es obligatorio ⚠️',
-        TRIP_REQUIRED: '⚠️ El viaje es obligatorio ⚠️',
+        INVITED_BY_REQUIRED: '👤 El usuario remitente es obligatorio ⚠️',
+        INVITED_USER_REQUIRED: '👤 El usuario destinatario es obligatorio ⚠️',
+        TRIP_REQUIRED: '🌍 El viaje es obligatorio ⚠️',
         MEMBER_PHONE_REQUIRED: '📱 Debes indicar el teléfono del participante 👤',
 
         USER_NOT_REGISTERED: '❌ No existe ningún usuario registrado con ese número de teléfono ⁉️',
@@ -71,4 +71,28 @@ export const ERROR_MESSAGES = {
         INVALID_STATUS: '⚠️ El estado de la invitación no es válido ⚠️',
         FORBIDDEN_ACTION: '⛔️ No tienes permiso para responder o cancelar esta invitación ⛔️',
   },
+  EXPENSE: {
+        MISSING_FIELDS: '🙏🏻 Por favor, completa todos los campos del gasto 🫶🏻',
+
+        TRIP_REQUIRED: '🌍 El viaje es obligatorio ⚠️',
+        TITLE_REQUIRED: '💸 Debes indicar el título del gasto ⚠️',
+        INVALID_AMOUNT: '🤑 El importe del gasto debe ser superior a cero ⁉️',
+        INVALID_TYPE: '⚠️ El tipo de gasto no es válido ⁉️',
+        INVALID_CATEGORY: '⚠️ La categoría del gasto no es válida ⁉️',
+        INVALID_DATE: '📅 La fecha del gasto no es válida ⚠️',
+        PAID_BY_REQUIRED: '❌ Debes indicar quién ha pagado el gasto ⁉️',
+
+        // Validaciones del reparto
+        SPLIT_USER_REQUIRED: '⚠️ Debes indicar el participante del reparto 👤',
+        INVALID_SPLIT_AMOUNT: '💸 El importe asignado al participante no es válido ❌',
+        INVALID_SPLIT_TOTAL: '🤑 La suma de los importes repartidos debe coincidir con el importe total del gasto ⁉️',
+        DUPLICATE_SPLIT_USER: '⚠️ No puedes incluir al mismo participante más de una vez en el reparto ⚠️',
+        SPLITS_REQUIRED: '❌ Debes indicar los participantes del gasto compartido ⁉️',
+        PERSONAL_EXPENSE_SPLITS: '⛔️ Un gasto personal no puede repartirse entre participantes ⛔️',
+
+        // Validaciones de los controladores
+        NOT_FOUND: '❌ No se ha encontrado el gasto ⁉️',
+        USER_NOT_MEMBER: '👤 El usuario no forma parte de este viaje ⁉️',
+        FORBIDDEN_ACTION: '⛔️ No tienes permiso para realizar esta acción sobre el gasto ⛔️',
+    },
 }
