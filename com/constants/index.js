@@ -7,5 +7,7 @@ export const CONSTANTS = {
     },
 
     TRIP_ROLES: [ 'owner', 'member' ],
+
+    INVITATION_STATUSES: ['pending', 'accepted', 'rejected'],
     
 }

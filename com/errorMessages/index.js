@@ -51,4 +51,24 @@ export const ERROR_MESSAGES = {
         NOT_FOUND: '⁉️ Viaje no encontrado ❌',
         NOT_MATCHING_NAME: '⁉️ El nombre introducido no coincide con el título del viaje ⁉️',
   },
+
+    INVITATION: {
+        MISSING_FIELDS: '🙏🏻 Por favor, completa todos los campos de la invitación 🫶🏻',
+        
+        INVITED_BY_REQUIRED: '⚠️ El usuario remitente es obligatorio ⚠️',
+        INVITED_USER_REQUIRED: '⚠️ El usuario destinatario es obligatorio ⚠️',
+        TRIP_REQUIRED: '⚠️ El viaje es obligatorio ⚠️',
+        MEMBER_PHONE_REQUIRED: '📱 Debes indicar el teléfono del participante 👤',
+
+        USER_NOT_REGISTERED: '❌ No existe ningún usuario registrado con ese número de teléfono ⁉️',
+        SELF_INVITATION: '⚠️ No puedes invitarte a ti mismo al viaje ⚠️',
+        ALREADY_MEMBER: '‼️ El usuario ya forma parte de este viaje ⁉️',
+        
+        NOT_FOUND: '❌ No se ha encontrado ninguna invitación pendiente 📭',
+        PENDING_INVITATION: '📬 El usuario ya tiene una invitación pendiente de aceptar ⏳',
+        ALREADY_RESPONDED: '⚠️ La invitación ya ha sido respondida ⚠️',
+        
+        INVALID_STATUS: '⚠️ El estado de la invitación no es válido ⚠️',
+        FORBIDDEN_ACTION: '⛔️ No tienes permiso para responder o cancelar esta invitación ⛔️',
+  },
 }
