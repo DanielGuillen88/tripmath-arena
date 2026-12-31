@@ -29,27 +29,49 @@ API
 Endpoints previstos
 Las rutas siguientes constituyen una propuesta inicial de contrato REST. Se actualizarán conforme se implementen los routers, controladores y mecanismos de autorización. El prefijo /api también es provisional.
 Método	Endpoint	Descripción
+
 POST	/api/auth/register	Registrar usuario
+
 POST	/api/auth/login	Iniciar sesión
+
 GET	/api/auth/me	Consultar usuario autenticado
+
 GET	/api/trips	Listar viajes accesibles
+
 POST	/api/trips	Crear viaje
+
 GET	/api/trips/:tripId	Consultar viaje
+
 PATCH	/api/trips/:tripId	Editar viaje
+
 DELETE	/api/trips/:tripId	Eliminar viaje si las reglas de integridad lo permiten
+
 DELETE	/api/trips/:tripId/members/:userId	Retirar participante
+
 POST	/api/trips/:tripId/invitations	Invitar mediante teléfono
+
 GET	/api/invitations	Consultar invitaciones
+
 PATCH	/api/invitations/:invitationId	Aceptar o rechazar invitación
+
 DELETE	/api/invitations/:invitationId	Cancelar invitación pendiente
+
 GET	/api/trips/:tripId/expenses	Listar gastos
+
 POST	/api/trips/:tripId/expenses	Registrar gasto
+
 PATCH	/api/trips/:tripId/expenses/:expenseId	Editar gasto
+
 DELETE	/api/trips/:tripId/expenses/:expenseId	Eliminar gasto si no compromete el historial
+
 GET	/api/trips/:tripId/budget	Consultar presupuesto y consumo individual
+
 GET	/api/trips/:tripId/debts	Consultar deudas pendientes
+
 GET	/api/trips/:tripId/settlements	Consultar liquidaciones
+
 POST	/api/trips/:tripId/settlements	Registrar liquidación
+
 PATCH	/api/trips/:tripId/settlements/:settlementId/revoke	Revocar liquidación
 
 Las operaciones privadas requerirán autenticación y comprobación de permisos. Los gastos personales deberán protegerse según la política de visibilidad que se defina.
