@@ -13,6 +13,9 @@ export const ERROR_MESSAGES = {
         INVALID_PHONE: '📱 Introduce un número de teléfono español válido',
         INVALID_PASSWORD: '🔑 La contraseña debe tener al menos 6 caracteres y un número',
 
+        INVALID_CURRENT_PASSWORD: '🔒 La contraseña actual no es correcta',
+        SAME_PASSWORD: '❌ La nueva contraseña debe ser diferente a la actual',
+
         // Validaciones del avatar
         INVALID_EMOJI: '❌ Emoticono no válido para tu avatar',
         INVALID_COLOR: '🎨 Color de fondo no válido para tu avatar',
