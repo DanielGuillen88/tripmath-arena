@@ -14,8 +14,8 @@ export const ERROR_MESSAGES = {
         INVALID_PASSWORD: '🔑 La contraseña debe tener al menos 6 caracteres y un número',
 
         // Validaciones del avatar
-        INVALID_EMOJI: '❌ Emoticono no válido',
-        INVALID_COLOR: '🎨 Color de fondo no válido',
+        INVALID_EMOJI: '❌ Emoticono no válido para tu avatar',
+        INVALID_COLOR: '🎨 Color de fondo no válido para tu avatar',
 
         // Validaciones de usuarios
         EMAIL_ALREADY_EXISTS: '⚠️ Ya existe una cuenta con ese correo electrónico',
